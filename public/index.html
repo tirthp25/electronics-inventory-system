@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electronics Inventory System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Electronics Inventory System</h1>
+    <p>Track components, stock levels and low-stock alerts.</p>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div class="card"><span>Total Items</span><strong id="totalItems">-</strong></div>
+      <div class="card"><span>Total Units</span><strong id="totalUnits">-</strong></div>
+      <div class="card warning"><span>Low Stock</span><strong id="lowStockItems">-</strong></div>
+      <div class="card"><span>Inventory Value</span><strong id="inventoryValue">-</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>Add Component</h2>
+      <form id="addForm">
+        <input name="name" placeholder="Component name" required />
+        <select name="category" required>
+          <option value="">Select category</option>
+          <option>Resistor</option><option>Capacitor</option><option>IC</option>
+          <option>PCB</option><option>LED</option><option>Sensor</option><option>Other</option>
+        </select>
+        <input name="quantity" type="number" min="0" placeholder="Quantity" required />
+        <input name="minimumStock" type="number" min="0" placeholder="Minimum stock" required />
+        <input name="unitPrice" type="number" min="0" step="0.01" placeholder="Price per unit (Rs.)" required />
+        <input name="location" placeholder="Location, e.g. Rack A1" />
+        <button type="submit">Add Component</button>
+      </form>
+      <p id="message"></p>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <h2>Components</h2>
+        <input id="search" placeholder="Search by name..." />
+        <select id="categoryFilter">
+          <option value="">All categories</option>
+          <option>Resistor</option><option>Capacitor</option><option>IC</option>
+          <option>PCB</option><option>LED</option><option>Sensor</option><option>Other</option>
+        </select>
+        <label><input type="checkbox" id="lowStockOnly" /> Low stock only</label>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Category</th><th>Quantity</th><th>Min. Stock</th><th>Price</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
