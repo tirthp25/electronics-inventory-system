@@ -1,5 +1,7 @@
 # Electronics Inventory System
 
+**Live demo:** https://tirthp25.github.io/electronics-inventory-system/
+
 A simple full-stack web application built with **Node.js and Express** to manage electronic components in a small store or manufacturing unit.
 
 I built this project to learn how a real full-stack application works: a frontend sends requests to a backend API, the backend checks the data, saves it, and sends a response back.
