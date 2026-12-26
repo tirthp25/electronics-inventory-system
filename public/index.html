@@ -9,7 +9,7 @@
 <body>
   <header>
     <h1>Electronics Inventory System</h1>
-    <p>Track components, stock levels and low-stock alerts.</p>
+    <p>Track components, stock levels, reorder alerts and stock history.</p>
   </header>
 
   <main>
@@ -18,6 +18,18 @@
       <div class="card"><span>Total Units</span><strong id="totalUnits">-</strong></div>
       <div class="card warning"><span>Low Stock</span><strong id="lowStockItems">-</strong></div>
       <div class="card"><span>Inventory Value</span><strong id="inventoryValue">-</strong></div>
+      <div class="card health"><span>Stock Health</span><strong id="stockHealth">-</strong></div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Stock by Category</h2>
+        <div id="categoryChart"></div>
+      </div>
+      <div class="panel alert-panel">
+        <h2>Reorder Alerts</h2>
+        <div id="reorderList"></div>
+      </div>
     </section>
 
     <section class="panel">
@@ -33,6 +45,7 @@
         <input name="minimumStock" type="number" min="0" placeholder="Minimum stock" required />
         <input name="unitPrice" type="number" min="0" step="0.01" placeholder="Price per unit (Rs.)" required />
         <input name="location" placeholder="Location, e.g. Rack A1" />
+        <input name="supplier" placeholder="Supplier name" />
         <button type="submit">Add Component</button>
       </form>
       <p id="message"></p>
@@ -48,13 +61,19 @@
           <option>PCB</option><option>LED</option><option>Sensor</option><option>Other</option>
         </select>
         <label><input type="checkbox" id="lowStockOnly" /> Low stock only</label>
+        <a class="export-btn" href="/api/export.csv">Export CSV Report</a>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Name</th><th>Category</th><th>Quantity</th><th>Min. Stock</th><th>Price</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+          <thead><tr><th>Name</th><th>Category</th><th>Quantity</th><th>Min. Stock</th><th>Price</th><th>Location</th><th>Supplier</th><th>Status</th><th>Actions</th></tr></thead>
           <tbody id="tableBody"></tbody>
         </table>
       </div>
+    </section>
+
+    <section class="panel">
+      <h2>Recent Stock Activity</h2>
+      <div id="activityList"></div>
     </section>
   </main>
   <script src="app.js"></script>

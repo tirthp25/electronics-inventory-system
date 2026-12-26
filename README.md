@@ -10,8 +10,12 @@ I built this project to learn how a real full-stack application works: a fronten
 
 ## Features
 
-- Dashboard showing total items, total units, low-stock items and inventory value
-- Add a new electronic component with category, quantity, minimum stock, price and rack location
+- Dashboard showing total items, total units, low-stock items, inventory value and stock-health percentage
+- Category stock chart
+- Smart reorder alerts with suggested order quantity, supplier and estimated cost
+- Recent stock activity history for every stock in/out change
+- Export inventory report as a CSV file for Excel
+- Add a new electronic component with category, quantity, minimum stock, price, rack location and supplier
 - Search components by name
 - Filter by category
 - See only low-stock components
@@ -46,6 +50,9 @@ http://localhost:3000
 |---|---|---|
 | GET | `/api/components` | Get all components, with optional search/filter |
 | GET | `/api/stats` | Get dashboard totals |
+| GET | `/api/analytics` | Get category totals, stock health and reorder suggestions |
+| GET | `/api/transactions` | Get recent stock activity history |
+| GET | `/api/export.csv` | Download inventory report as CSV |
 | POST | `/api/components` | Add a new component |
 | PUT | `/api/components/:id/stock` | Increase or decrease stock |
 | DELETE | `/api/components/:id` | Delete a component |
@@ -63,7 +70,10 @@ electronics-inventory-system/
 |-- server.js              Backend API and server
 |-- package.json           Project details and dependencies
 |-- data/
-|   `-- components.json    Sample component data
+|   |-- components.json    Sample component data
+|   `-- transactions.json  Stock activity history
+|-- docs/
+|   `-- index.html         Live demo page for GitHub Pages
 `-- public/
     |-- index.html         Page structure
     |-- style.css          Page design

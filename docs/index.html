@@ -1,157 +1,174 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Electronics Inventory System — Live Demo</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#1f2937}
-header{background:#12355b;color:#fff;padding:28px 20px;text-align:center}header h1{margin:0 0 6px}header p{margin:0;opacity:.92}
-.demo{display:inline-block;margin-top:12px;background:#f59e0b;color:#111827;font-weight:bold;padding:5px 12px;border-radius:999px;font-size:13px}
-main{max-width:1100px;margin:24px auto;padding:0 16px 32px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:18px}
-.card,.panel{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.card span{display:block;color:#6b7280;font-size:14px}.card strong{display:block;font-size:30px;margin-top:6px}.card.warning strong{color:#b91c1c}
-.panel{margin-bottom:18px}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
-input,select,button{padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:14px}
-button{background:#12355b;color:#fff;border:none;cursor:pointer}button:hover{background:#1d4e89}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}.toolbar h2{margin:0 auto 0 0}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:10px;border-bottom:1px solid #e5e7eb;white-space:nowrap}
-.badge{padding:4px 8px;border-radius:999px;font-size:12px;font-weight:bold}.badge.low{background:#fee2e2;color:#991b1b}.badge.ok{background:#dcfce7;color:#166534}
-.actions button{padding:6px 9px;margin-right:4px}.actions .delete{background:#b91c1c}
-#message{color:#166534}footer{text-align:center;color:#6b7280;font-size:13px;padding:0 16px 28px}footer a{color:#12355b}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electronics Inventory System — Live Demo</title>
+  <style>* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; background: #eef2f7; color: #1f2937; }
+header { background: linear-gradient(135deg, #0b2545, #12355b 55%, #17617a); color: white; padding: 34px 20px; text-align: center; }
+header h1 { margin: 0 0 6px; font-size: clamp(26px, 4vw, 40px); }
+header p { margin: 0; opacity: .92; }
+main { max-width: 1180px; margin: 24px auto; padding: 0 16px 32px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+.card, .panel { background: white; border-radius: 14px; padding: 18px; box-shadow: 0 4px 18px rgba(15, 35, 60, .08); border-top: 4px solid #17617a; }
+.card span { display: block; color: #6b7280; font-size: 14px; }
+.card strong { display: block; font-size: 30px; margin-top: 6px; }
+.card.warning { border-top-color: #dc2626; }
+.card.warning strong { color: #b91c1c; }
+.card.health { border-top-color: #16a34a; }
+.card.health strong { color: #15803d; }
+.panel { margin-bottom: 18px; }
+.alert-panel { border-top-color: #f59e0b; }
+form { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+input, select, button { padding: 10px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+button, .export-btn { background: #12355b; color: white; border: none; cursor: pointer; }
+button:hover, .export-btn:hover { background: #1d4e89; }
+.export-btn { padding: 10px 14px; border-radius: 8px; text-decoration: none; font-size: 14px; background: #15803d; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px; }
+.toolbar h2 { margin: 0 auto 0 0; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e5e7eb; white-space: nowrap; }
+.badge { padding: 4px 8px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+.badge.low { background: #fee2e2; color: #991b1b; }
+.badge.ok { background: #dcfce7; color: #166534; }
+.actions button { padding: 6px 9px; margin-right: 4px; }
+.actions .delete { background: #b91c1c; }
+#message { color: #166534; }
+.bar-row { display: grid; grid-template-columns: 90px 1fr 60px; gap: 10px; align-items: center; margin: 10px 0; font-size: 14px; }
+.bar-track { height: 14px; background: #e5e7eb; border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; background: linear-gradient(90deg, #17617a, #22c55e); border-radius: 999px; }
+.alert-item, .activity-item { padding: 11px 0; border-bottom: 1px solid #eef2f7; font-size: 14px; }
+.alert-item:last-child, .activity-item:last-child { border-bottom: none; }
+.alert-item strong { color: #92400e; }
+.muted { color: #6b7280; }
+.empty { color: #15803d; font-weight: bold; }
+
+.demo{display:inline-block;margin-top:12px;background:#f59e0b;color:#111827;font-weight:bold;padding:5px 12px;border-radius:999px;font-size:13px}footer{text-align:center;color:#6b7280;font-size:13px;padding:0 16px 28px}footer a{color:#12355b}</style>
 </head>
 <body>
-<header>
-  <h1>Electronics Inventory System</h1>
-  <p>Track components, stock levels and low-stock alerts.</p>
-  <span class="demo">Live Demo</span>
-</header>
-<main>
-  <section class="stats">
-    <div class="card"><span>Total Items</span><strong id="totalItems">-</strong></div>
-    <div class="card"><span>Total Units</span><strong id="totalUnits">-</strong></div>
-    <div class="card warning"><span>Low Stock</span><strong id="lowStockItems">-</strong></div>
-    <div class="card"><span>Inventory Value</span><strong id="inventoryValue">-</strong></div>
-  </section>
+  <header>
+    <h1>Electronics Inventory System</h1>
+    <p>Track components, stock levels, reorder alerts and stock history.</p>
+    <span class="demo">Live Demo</span>
+  </header>
 
-  <section class="panel">
-    <h2>Add Component</h2>
-    <form id="addForm">
-      <input name="name" placeholder="Component name" required />
-      <select name="category" required>
-        <option value="">Select category</option>
-        <option>Resistor</option><option>Capacitor</option><option>IC</option>
-        <option>PCB</option><option>LED</option><option>Sensor</option><option>Other</option>
-      </select>
-      <input name="quantity" type="number" min="0" placeholder="Quantity" required />
-      <input name="minimumStock" type="number" min="0" placeholder="Minimum stock" required />
-      <input name="unitPrice" type="number" min="0" step="0.01" placeholder="Price per unit (Rs.)" required />
-      <input name="location" placeholder="Location, e.g. Rack A1" />
-      <button type="submit">Add Component</button>
-    </form>
-    <p id="message"></p>
-  </section>
+  <main>
+    <section class="stats">
+      <div class="card"><span>Total Items</span><strong id="totalItems">-</strong></div>
+      <div class="card"><span>Total Units</span><strong id="totalUnits">-</strong></div>
+      <div class="card warning"><span>Low Stock</span><strong id="lowStockItems">-</strong></div>
+      <div class="card"><span>Inventory Value</span><strong id="inventoryValue">-</strong></div>
+      <div class="card health"><span>Stock Health</span><strong id="stockHealth">-</strong></div>
+    </section>
 
-  <section class="panel">
-    <div class="toolbar">
-      <h2>Components</h2>
-      <input id="search" placeholder="Search by name..." />
-      <select id="categoryFilter">
-        <option value="">All categories</option>
-        <option>Resistor</option><option>Capacitor</option><option>IC</option>
-        <option>PCB</option><option>LED</option><option>Sensor</option><option>Other</option>
-      </select>
-      <label><input type="checkbox" id="lowStockOnly" /> Low stock only</label>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Name</th><th>Category</th><th>Quantity</th><th>Min. Stock</th><th>Price</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
-  </section>
-</main>
-<footer>
-  Demo data resets when the page is refreshed. Full Node.js + Express source code:
-  <a href="https://github.com/tirthp25/electronics-inventory-system">github.com/tirthp25/electronics-inventory-system</a>
-</footer>
-<script>
-// Live-demo data. In the full project, this data comes from the Node.js backend API.
-let components = [
-  {id:1,name:'Resistor 10k Ohm',category:'Resistor',quantity:500,minimumStock:100,unitPrice:2,location:'Rack A1'},
-  {id:2,name:'Capacitor 100uF',category:'Capacitor',quantity:80,minimumStock:100,unitPrice:8,location:'Rack A2'},
-  {id:3,name:'ATmega328P Microcontroller',category:'IC',quantity:45,minimumStock:20,unitPrice:180,location:'Rack B1'},
-  {id:4,name:'Blank PCB Board',category:'PCB',quantity:25,minimumStock:30,unitPrice:120,location:'Rack C1'},
-  {id:5,name:'LED Red 5mm',category:'LED',quantity:1000,minimumStock:200,unitPrice:3,location:'Rack A3'},
-  {id:6,name:'Voltage Regulator LM7805',category:'IC',quantity:60,minimumStock:25,unitPrice:35,location:'Rack B2'}
-];
+    <section class="grid">
+      <div class="panel">
+        <h2>Stock by Category</h2>
+        <div id="categoryChart"></div>
+      </div>
+      <div class="panel alert-panel">
+        <h2>Reorder Alerts</h2>
+        <div id="reorderList"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Add Component</h2>
+      <form id="addForm">
+        <input name="name" placeholder="Component name" required />
+        <select name="category" required>
+          <option value="">Select category</option>
+          <option>Resistor</option><option>Capacitor</option><option>IC</option>
+          <option>PCB</option><option>LED</option><option>Sensor</option><option>Other</option>
+        </select>
+        <input name="quantity" type="number" min="0" placeholder="Quantity" required />
+        <input name="minimumStock" type="number" min="0" placeholder="Minimum stock" required />
+        <input name="unitPrice" type="number" min="0" step="0.01" placeholder="Price per unit (Rs.)" required />
+        <input name="location" placeholder="Location, e.g. Rack A1" />
+        <input name="supplier" placeholder="Supplier name" />
+        <button type="submit">Add Component</button>
+      </form>
+      <p id="message"></p>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <h2>Components</h2>
+        <input id="search" placeholder="Search by name..." />
+        <select id="categoryFilter">
+          <option value="">All categories</option>
+          <option>Resistor</option><option>Capacitor</option><option>IC</option>
+          <option>PCB</option><option>LED</option><option>Sensor</option><option>Other</option>
+        </select>
+        <label><input type="checkbox" id="lowStockOnly" /> Low stock only</label>
+        <a class="export-btn" href="/api/export.csv">Export CSV Report</a>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Category</th><th>Quantity</th><th>Min. Stock</th><th>Price</th><th>Location</th><th>Supplier</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Recent Stock Activity</h2>
+      <div id="activityList"></div>
+    </section>
+  </main>
+  <footer>Demo data resets when the page is refreshed. Full Node.js + Express source code: <a href="https://github.com/tirthp25/electronics-inventory-system">github.com/tirthp25/electronics-inventory-system</a></footer>
+  <script>// Live-demo data. In the full project, this data comes from the Node.js backend API.
+let components=[
+{id:1,name:'Resistor 10k Ohm',category:'Resistor',quantity:500,minimumStock:100,unitPrice:2,location:'Rack A1',supplier:'ABC Electronics'},
+{id:2,name:'Capacitor 100uF',category:'Capacitor',quantity:80,minimumStock:100,unitPrice:8,location:'Rack A2',supplier:'ABC Electronics'},
+{id:3,name:'ATmega328P Microcontroller',category:'IC',quantity:45,minimumStock:20,unitPrice:180,location:'Rack B1',supplier:'ChipWorld'},
+{id:4,name:'Blank PCB Board',category:'PCB',quantity:25,minimumStock:30,unitPrice:120,location:'Rack C1',supplier:'PCB House'},
+{id:5,name:'LED Red 5mm',category:'LED',quantity:1000,minimumStock:200,unitPrice:3,location:'Rack A3',supplier:'BrightLED'},
+{id:6,name:'Voltage Regulator LM7805',category:'IC',quantity:60,minimumStock:25,unitPrice:35,location:'Rack B2',supplier:'ChipWorld'}];
+let transactions=[
+{type:'STOCK_IN',componentName:'Resistor 10k Ohm',change:500,quantityAfter:500,note:'Opening stock'},
+{type:'STOCK_OUT',componentName:'Capacitor 100uF',change:-20,quantityAfter:80,note:'Used in production'},
+{type:'STOCK_OUT',componentName:'Blank PCB Board',change:-5,quantityAfter:25,note:'Used in production'}];
 const tableBody=document.getElementById('tableBody');
 const message=document.getElementById('message');
+const money=v=>'Rs. '+Number(v).toLocaleString('en-IN');
 const isLowStock=c=>c.quantity<=c.minimumStock;
-
-function render(){
-  document.getElementById('totalItems').textContent=components.length;
-  document.getElementById('totalUnits').textContent=components.reduce((s,c)=>s+c.quantity,0);
-  document.getElementById('lowStockItems').textContent=components.filter(isLowStock).length;
-  document.getElementById('inventoryValue').textContent='Rs. '+components.reduce((s,c)=>s+c.quantity*c.unitPrice,0).toLocaleString('en-IN');
-
-  const search=document.getElementById('search').value.toLowerCase();
-  const category=document.getElementById('categoryFilter').value;
-  const lowOnly=document.getElementById('lowStockOnly').checked;
-  const shown=components.filter(c=>
-    c.name.toLowerCase().includes(search) &&
-    (!category||c.category===category) &&
-    (!lowOnly||isLowStock(c))
-  );
-
-  tableBody.innerHTML=shown.map(c=>`
-    <tr>
-      <td>${c.name}</td><td>${c.category}</td><td>${c.quantity}</td>
-      <td>${c.minimumStock}</td><td>Rs. ${c.unitPrice}</td><td>${c.location||'-'}</td>
-      <td><span class="badge ${isLowStock(c)?'low':'ok'}">${isLowStock(c)?'Low Stock':'In Stock'}</span></td>
-      <td class="actions">
-        <button onclick="changeStock(${c.id},10)">+10</button>
-        <button onclick="changeStock(${c.id},-1)">Use 1</button>
-        <button class="delete" onclick="deleteComponent(${c.id})">Delete</button>
-      </td>
-    </tr>`).join('')||'<tr><td colspan="8">No components found.</td></tr>';
+function log(type,c,change,note){transactions.unshift({type,componentName:c.name,change,quantityAfter:c.quantity,note});}
+function loadStats(){
+ document.getElementById('totalItems').textContent=components.length;
+ document.getElementById('totalUnits').textContent=components.reduce((s,c)=>s+c.quantity,0);
+ document.getElementById('lowStockItems').textContent=components.filter(isLowStock).length;
+ document.getElementById('inventoryValue').textContent=money(components.reduce((s,c)=>s+c.quantity*c.unitPrice,0));
 }
-
-function changeStock(id,change){
-  const component=components.find(c=>c.id===id);
-  if(component.quantity+change<0){message.textContent='Stock cannot go below zero.';return;}
-  component.quantity+=change;
-  message.textContent='Stock updated.';
-  render();
+function loadAnalytics(){
+ const totals={};components.forEach(c=>totals[c.category]=(totals[c.category]||0)+c.quantity);
+ const healthy=components.filter(c=>!isLowStock(c)).length;
+ document.getElementById('stockHealth').textContent=(components.length?Math.round(healthy/components.length*100):100)+'%';
+ const entries=Object.entries(totals),max=Math.max(...entries.map(e=>e[1]),1);
+ document.getElementById('categoryChart').innerHTML=entries.map(([cat,total])=>`<div class="bar-row"><span>${cat}</span><div class="bar-track"><div class="bar-fill" style="width:${total/max*100}%"></div></div><strong>${total}</strong></div>`).join('');
+ const reorder=components.filter(isLowStock).map(c=>{const suggestedOrder=c.minimumStock*2-c.quantity;return{name:c.name,supplier:c.supplier||'-',quantity:c.quantity,minimumStock:c.minimumStock,suggestedOrder,estimatedCost:suggestedOrder*c.unitPrice};});
+ document.getElementById('reorderList').innerHTML=reorder.length?reorder.map(r=>`<div class="alert-item"><strong>${r.name}</strong> — only ${r.quantity} left (minimum ${r.minimumStock})<br><span class="muted">Suggested order: <b>${r.suggestedOrder} units</b> from ${r.supplier} · Estimated cost: <b>${money(r.estimatedCost)}</b></span></div>`).join('')+`<p><b>Total reorder cost: ${money(reorder.reduce((s,r)=>s+r.estimatedCost,0))}</b></p>`:'<p class="empty">All stock levels are healthy.</p>';
 }
-
-function deleteComponent(id){
-  if(!confirm('Delete this component?'))return;
-  components=components.filter(c=>c.id!==id);
-  message.textContent='Component deleted.';
-  render();
+function loadActivity(){
+ document.getElementById('activityList').innerHTML=transactions.slice(0,10).map(t=>`<div class="activity-item"><b>${t.type.replace('_',' ')}</b> · ${t.componentName} · ${t.change>0?'+':''}${t.change} units · Stock after: ${t.quantityAfter} <span class="muted">(${t.note})</span></div>`).join('');
 }
-
-document.getElementById('addForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const data=Object.fromEntries(new FormData(e.target).entries());
-  components.push({
-    id:Date.now(),name:data.name.trim(),category:data.category,
-    quantity:Number(data.quantity),minimumStock:Number(data.minimumStock),
-    unitPrice:Number(data.unitPrice),location:data.location.trim()
-  });
-  message.textContent='Component added successfully.';
-  e.target.reset();
-  render();
-});
-
-['search','categoryFilter','lowStockOnly'].forEach(id=>
-  document.getElementById(id).addEventListener('input',render)
-);
-render();
+function loadComponents(){
+ const search=document.getElementById('search').value.toLowerCase();
+ const category=document.getElementById('categoryFilter').value;
+ const lowOnly=document.getElementById('lowStockOnly').checked;
+ const shown=components.filter(c=>c.name.toLowerCase().includes(search)&&(!category||c.category===category)&&(!lowOnly||isLowStock(c)));
+ tableBody.innerHTML=shown.map(c=>`<tr><td>${c.name}</td><td>${c.category}</td><td>${c.quantity}</td><td>${c.minimumStock}</td><td>${money(c.unitPrice)}</td><td>${c.location||'-'}</td><td>${c.supplier||'-'}</td><td><span class="badge ${isLowStock(c)?'low':'ok'}">${isLowStock(c)?'Low Stock':'In Stock'}</span></td><td class="actions"><button onclick="changeStock(${c.id},10)">+10</button><button onclick="changeStock(${c.id},-1)">Use 1</button><button class="delete" onclick="deleteComponent(${c.id})">Delete</button></td></tr>`).join('')||'<tr><td colspan="9">No components found.</td></tr>';
+}
+function refresh(){loadStats();loadAnalytics();loadActivity();loadComponents();}
+function changeStock(id,change){const c=components.find(x=>x.id===id);if(c.quantity+change<0){message.textContent='Stock cannot go below zero.';return;}c.quantity+=change;log(change>0?'STOCK_IN':'STOCK_OUT',c,change,change>0?'Stock received':'Used in production');message.textContent='Stock updated.';refresh();}
+function deleteComponent(id){if(!confirm('Delete this component?'))return;const c=components.find(x=>x.id===id);components=components.filter(x=>x.id!==id);log('DELETED',c,-c.quantity,'Component deleted');message.textContent='Component deleted.';refresh();}
+document.getElementById('addForm').addEventListener('submit',e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target).entries());const c={id:Date.now(),name:d.name.trim(),category:d.category,quantity:Number(d.quantity),minimumStock:Number(d.minimumStock),unitPrice:Number(d.unitPrice),location:d.location.trim(),supplier:d.supplier.trim()};components.push(c);log('ADDED',c,c.quantity,'New component added');message.textContent='Component added successfully.';e.target.reset();refresh();});
+document.querySelector('.export-btn').addEventListener('click',e=>{e.preventDefault();const rows=[['Name','Category','Quantity','Minimum Stock','Unit Price','Location','Supplier','Status'],...components.map(c=>[c.name,c.category,c.quantity,c.minimumStock,c.unitPrice,c.location,c.supplier,isLowStock(c)?'Low Stock':'In Stock'])];const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='inventory-report.csv';a.click();URL.revokeObjectURL(a.href);});
+['search','categoryFilter','lowStockOnly'].forEach(id=>document.getElementById(id).addEventListener('input',loadComponents));
+refresh();
 </script>
 </body>
 </html>

@@ -4,7 +4,7 @@ Use simple English. Do not memorise big lines. Understand the flow, then speak s
 
 ## 30-second introduction
 
-> "Sir/Ma'am, I made a small full-stack project called Electronics Inventory System. I used Node.js and Express for the backend, and HTML, CSS and JavaScript for the frontend. In this project, we can add electronic components, check stock, search components, and see a low-stock warning. I made this project because electronics companies use many components like resistors, capacitors, ICs and PCBs, and stock tracking is important in production."
+> "Sir/Ma'am, I made a full-stack project called Electronics Inventory System. I used Node.js and Express for the backend, and HTML, CSS and JavaScript for the frontend. We can add components, track stock, see category-wise stock, get reorder alerts with supplier and estimated cost, check stock history, and export a CSV report. I made it because in electronics production, if one small component finishes, production can stop."
 
 ## 1-minute explanation
 
@@ -49,3 +49,18 @@ User clicks button
 > "I am still learning this part, but I understand the basic flow and I can learn it quickly during the internship."
 
 That honest answer is better than guessing.
+
+
+## New features — simple answers
+
+**What is stock health?**
+> "It shows what percentage of components are above minimum stock. For example, 67 percent means 4 out of 6 components are healthy."
+
+**How does the reorder suggestion work?**
+> "If a component is low, the system suggests ordering enough quantity to reach two times the minimum stock. It also shows the supplier and estimated cost."
+
+**What is stock activity history?**
+> "Every stock in and stock out is saved with the component name, change quantity and stock after the change. This works like a register."
+
+**Why CSV export?**
+> "The company can download the inventory report and open it in Excel for checking or sharing."
